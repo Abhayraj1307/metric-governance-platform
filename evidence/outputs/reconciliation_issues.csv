@@ -1,0 +1,10 @@
+issue_id,metric_id,metric,period,canonical_version,alternative_version,canonical_value,alternative_value,signed_variance,absolute_variance,pct_variance,materiality_status,severity,owner,approver,status,opened_date,resolution,closed_date
+REC-202606-M001-B_exec,M001,net_revenue,2026-06,A_finance_canonical,B_exec_created_no_refund_deduct,22526703.4,25885980.12,-3359276.72,3359276.72,-12.977,MATERIAL,high,Finance Analytics Lead,CFO,OPEN,2026-06-05,,
+REC-202606-M001-C_anal,M001,net_revenue,2026-06,A_finance_canonical,C_analyst_delivered_only,22526703.4,16847070.24,5679633.16,5679633.16,33.713,MATERIAL,high,Finance Analytics Lead,CFO,OPEN,2026-06-05,,
+REC-202606-M002-A_crea,M002,gross_revenue,2026-06,B_approval_basis,A_created_basis,26556298.29,28059314.77,-1503016.48,1503016.48,-5.357,MATERIAL,medium,Finance Analytics Lead,Finance Director,OPEN,2026-06-05,,
+REC-202606-M002-C_deli,M002,gross_revenue,2026-06,B_approval_basis,C_delivered_basis,26556298.29,17732490.01,8823808.28,8823808.28,49.761,MATERIAL,medium,Finance Analytics Lead,Finance Director,OPEN,2026-06-05,,
+REC-202606-M003-B_prod,M003,completed_orders,2026-06,A_ops_delivered,B_product_created_not_canceled,14373.0,20678.0,-6305.0,6305.0,-30.491,MATERIAL,medium,Ops Analytics Lead,Head of Operations,OPEN,2026-06-05,,
+REC-202606-M003-C_paid,M003,completed_orders,2026-06,A_ops_delivered,C_paid_not_canceled,14373.0,19557.0,-5184.0,5184.0,-26.507,MATERIAL,medium,Ops Analytics Lead,Head of Operations,OPEN,2026-06-05,,
+REC-202606-M004-A_any_,M004,active_customers,2026-06,B_paid_order_only,A_any_order_created,11211.0,11484.0,-273.0,273.0,-2.377,MATERIAL,medium,Product Analytics Lead,Product Manager,OPEN,2026-06-05,,
+REC-202606-M004-C_deli,M004,active_customers,2026-06,B_paid_order_only,C_delivered_only,11211.0,9115.0,2096.0,2096.0,22.995,MATERIAL,medium,Product Analytics Lead,Product Manager,OPEN,2026-06-05,,
+REC-202606-M005-B_prom,M005,on_time_delivery_rate,2026-06,A_delivery_period_cohort,B_promise_cohort,0.58,0.39,0.2,0.2,50.49,MATERIAL,high,Ops Analytics Lead,Head of Operations,OPEN,2026-06-05,,

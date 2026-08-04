@@ -1,0 +1,19 @@
+               metric                         version       python          dbt  match
+          net_revenue             A_finance_canonical 2.252670e+07 2.252670e+07   True
+          net_revenue B_exec_created_no_refund_deduct 2.588598e+07 2.588598e+07   True
+          net_revenue        C_analyst_delivered_only 1.684707e+07 1.684707e+07   True
+        gross_revenue                 A_created_basis 2.805931e+07 2.805931e+07   True
+        gross_revenue                B_approval_basis 2.655630e+07 2.655630e+07   True
+        gross_revenue               C_delivered_basis 1.773249e+07 1.773249e+07   True
+     completed_orders                 A_ops_delivered 1.437300e+04 1.437300e+04   True
+     completed_orders  B_product_created_not_canceled 2.067800e+04 2.067800e+04   True
+     completed_orders             C_paid_not_canceled 1.955700e+04 1.955700e+04   True
+     active_customers             A_any_order_created 1.148400e+04 1.148400e+04   True
+     active_customers               B_paid_order_only 1.121100e+04 1.121100e+04   True
+     active_customers                C_delivered_only 9.115000e+03 9.115000e+03   True
+on_time_delivery_rate        A_delivery_period_cohort 5.821000e-01 5.821000e-01   True
+on_time_delivery_rate                B_promise_cohort 3.868000e-01 3.868000e-01   True
+on_time_delivery_rate               C_creation_cohort 5.742000e-01 5.742000e-01   True
+
+Parity: 15/15 versions agree.
+PARITY CHECK: PASSED (Python == dbt; 5 metrics x 3 versions = 15/15)

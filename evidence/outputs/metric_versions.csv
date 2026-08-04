@@ -1,0 +1,16 @@
+metric,version,value
+active_customers,A_any_order_created,11484.0
+active_customers,B_paid_order_only,11211.0
+active_customers,C_delivered_only,9115.0
+completed_orders,A_ops_delivered,14373.0
+completed_orders,B_product_created_not_canceled,20678.0
+completed_orders,C_paid_not_canceled,19557.0
+gross_revenue,A_created_basis,28059314.77
+gross_revenue,B_approval_basis,26556298.29
+gross_revenue,C_delivered_basis,17732490.01
+net_revenue,A_finance_canonical,22526703.4
+net_revenue,B_exec_created_no_refund_deduct,25885980.12
+net_revenue,C_analyst_delivered_only,16847070.24
+on_time_delivery_rate,A_delivery_period_cohort,0.5821331663535796
+on_time_delivery_rate,B_promise_cohort,0.38682634730538923
+on_time_delivery_rate,C_creation_cohort,0.574150360453141

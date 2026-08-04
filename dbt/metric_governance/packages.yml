@@ -1,0 +1,3 @@
+# No external packages required. All tests use built-in generic tests plus
+# singular SQL tests under tests/ so the project installs and runs offline.
+packages: []

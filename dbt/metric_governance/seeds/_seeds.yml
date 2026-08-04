@@ -1,0 +1,29 @@
+version: 2
+seeds:
+  - name: metric_registry
+    description: Authoritative registry of approved metric definitions.
+    columns:
+      - name: metric_id
+        tests: [unique, not_null]
+      - name: current_approved_version
+        tests: [not_null]
+  - name: metric_version
+    description: All competing versions per metric (is_approved marks canon).
+    columns:
+      - name: metric_id
+        tests:
+          - not_null
+          - relationships: { to: ref('metric_registry'), field: metric_id }
+  - name: metric_owner
+    columns:
+      - name: metric_id
+        tests:
+          - not_null
+          - relationships: { to: ref('metric_registry'), field: metric_id }
+      - name: business_owner
+        tests: [not_null]
+  - name: metric_change_log
+    columns:
+      - name: metric_id
+        tests:
+          - relationships: { to: ref('metric_registry'), field: metric_id }

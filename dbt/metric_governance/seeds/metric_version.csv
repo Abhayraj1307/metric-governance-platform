@@ -1,0 +1,16 @@
+metric_id,version,definition_summary,date_basis,refund_handling,exclusions,is_approved
+M001,A_finance_canonical,Approval basis; refunds deducted in refund month; excludes canceled/test/failed,payment_approved_at,deduct in refund month,canceled;test;failed_payment,true
+M001,B_exec_created_no_refund_deduct,Order-created basis; no refund deduction; excludes canceled; includes test,order_created_at,none,canceled,false
+M001,C_analyst_delivered_only,Delivered orders only; deducts returns (full refunds); excludes canceled/test,delivered_at,deduct returns,canceled;test;returned,false
+M002,A_created_basis,Order value of orders created in period; excludes test,order_created_at,none,test,false
+M002,B_approval_basis,Order value of orders with approved payment; excludes test/failed,payment_approved_at,none,test;failed_payment,true
+M002,C_delivered_basis,Order value of orders delivered in period; excludes test,delivered_at,none,test,false
+M003,A_ops_delivered,Orders delivered in period,delivered_at,n/a,canceled;missing_ts,true
+M003,B_product_created_not_canceled,Orders created in period excluding canceled,order_created_at,n/a,canceled,false
+M003,C_paid_not_canceled,Orders paid in period excluding canceled,payment_approved_at,n/a,canceled,false
+M004,A_any_order_created,Distinct customers who created an order; excludes test,order_created_at,n/a,test,false
+M004,B_paid_order_only,Distinct customers with a paid order; excludes test,payment_approved_at,n/a,test;failed_payment,true
+M004,C_delivered_only,Distinct customers with a delivered order; excludes test,delivered_at,n/a,test,false
+M005,A_delivery_period_cohort,On-time share among orders delivered in period,delivered_at,n/a,none,true
+M005,B_promise_cohort,On-time share among orders promised (estimated) in period,estimated_delivery_at,n/a,none,false
+M005,C_creation_cohort,On-time share among orders created in period that were delivered,order_created_at,n/a,undelivered,false

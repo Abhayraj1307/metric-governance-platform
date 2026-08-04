@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    description: Synthetic Olist-shaped source CSVs, read through dbt-duckdb external_location.
+    meta:
+      external_location: "{{ env_var('SYNTH_DIR', '../../data/synthetic') }}/{name}.csv"
+    tables:
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: refunds
+        description: SIMULATED refunds table -- no real Olist equivalent.
+      - name: deliveries
+      - name: customers
+      - name: products
+      - name: sellers

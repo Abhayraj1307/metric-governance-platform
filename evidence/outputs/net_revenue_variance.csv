@@ -1,0 +1,2 @@
+metric,period,version_a,version_b,value_a,value_b,signed_variance,absolute_variance,percentage_variance,record_count_diff,explained_by_causes
+net_revenue,2026-06,A_finance_canonical,B_exec_created_no_refund_deduct,22526703.4,25885980.12,-3359276.72,3359276.72,-12.977,3795,-3359276.72

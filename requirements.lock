@@ -1,0 +1,8 @@
+# Exact environment used to generate the evidence pack (see evidence/BUILD_MANIFEST.md).
+# Install with:  pip install -r requirements.lock
+duckdb==1.5.5
+pandas==2.3.3
+streamlit==1.60.0
+dbt-core==1.7.14
+dbt-duckdb==1.7.4
+pytest==9.1.1

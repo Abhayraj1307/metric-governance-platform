@@ -1,0 +1,10 @@
+Writing synthetic tables (stress scenario) to /sessions/adoring-upbeat-maxwell/mnt/outputs/metric-governance-platform/data/synthetic
+  customers.csv: 15300 rows
+  orders.csv: 60120 rows
+  order_items.csv: 149733 rows
+  payments.csv: 62846 rows
+  refunds.csv: 5023 rows
+  deliveries.csv: 41036 rows
+  products.csv: 5000 rows
+  sellers.csv: 200 rows
+Done.

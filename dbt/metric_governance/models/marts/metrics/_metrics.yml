@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: metric_net_revenue
+    description: Three competing Net Revenue definitions. A is canonical (see contract).
+    columns:
+      - name: version
+        tests: [not_null, unique]
+      - name: value
+        tests: [not_null]
+  - name: metric_gross_revenue
+    columns:
+      - name: version
+        tests: [not_null, unique]
+      - name: value
+        tests: [not_null]
+  - name: metric_completed_orders
+    columns:
+      - name: version
+        tests: [not_null, unique]
+      - name: value
+        tests: [not_null]
+  - name: metric_active_customers
+    columns:
+      - name: version
+        tests: [not_null, unique]
+      - name: value
+        tests: [not_null]
+  - name: metric_on_time_delivery_rate
+    columns:
+      - name: version
+        tests: [not_null, unique]
+      - name: value
+        tests: [not_null]

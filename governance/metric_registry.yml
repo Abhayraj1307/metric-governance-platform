@@ -1,0 +1,57 @@
+# ============================================================================
+# METRIC REGISTRY  --  single source of truth for KPI definitions
+# Human-readable mirror of dbt/metric_governance/seeds/metric_registry.csv
+# ============================================================================
+metrics:
+  - metric: net_revenue
+    business_description: Revenue net of refunds, recognised when payment is approved.
+    technical_description: sum(gross_value where approved_at in month) - sum(refunds where refund_at in month)
+    business_owner: Finance Director
+    data_owner: Finance Analytics Lead
+    approver: CFO
+    reporting_grain: calendar_month
+    source_tables: [fct_orders, fct_refunds]
+    date_field: payment_approved_at
+    inclusion_rules: Orders with an approved payment timestamp inside the reporting month.
+    exclusion_rules: Test accounts; failed payments; canceled orders.
+    null_handling: Orders without an approval timestamp are excluded.
+    refund_treatment: Deduct in the month the refund was created.
+    timezone_rule: America/Sao_Paulo (store local); convert at read time.
+    current_approved_version: A_finance_canonical
+    version_number: 2.1
+    effective_date: 2026-07-01
+    known_limitations: Late July refunds require a T+5 controlled restatement.
+
+  - metric: gross_revenue
+    business_owner: Finance Director
+    current_approved_version: B_approval_basis
+    version_number: 1.0
+    date_field: payment_approved_at
+    refund_treatment: not_applicable
+
+  - metric: completed_orders
+    business_description: Orders successfully delivered within the reporting month.
+    business_owner: Head of Operations
+    data_owner: Ops Analytics Lead
+    date_field: delivered_at
+    inclusion_rules: order_status = delivered AND delivery timestamp in month.
+    exclusion_rules: Canceled orders; orders with missing delivery timestamps.
+    current_approved_version: A_ops_delivered
+    version_number: 1.2
+    known_limitations: Returned-after-delivery orders not yet subtracted.
+
+  - metric: active_customers
+    business_owner: Product Manager
+    date_field: payment_approved_at
+    inclusion_rules: Distinct customer_unique_id with a paid order in month.
+    null_handling: Duplicate customer_id values resolved to customer_unique_id.
+    current_approved_version: B_paid_order_only
+    version_number: 1.0
+
+  - metric: on_time_delivery_rate
+    business_owner: Head of Operations
+    date_field: delivered_at
+    inclusion_rules: Orders delivered in month with non-null delivery timestamp (delivery-period cohort).
+    exclusion_rules: Missing delivery timestamps.
+    current_approved_version: A_delivery_period_cohort
+    version_number: 1.1

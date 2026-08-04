@@ -1,0 +1,13 @@
+[project]
+name = "metric-governance-platform"
+version = "0.1.0"
+description = "Metric Reconciliation & KPI Governance Platform"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+quality = ["great-expectations>=0.18"]

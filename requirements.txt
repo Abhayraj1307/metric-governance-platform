@@ -1,0 +1,8 @@
+# Runtime dependencies (pinned to compatible minors for reproducibility).
+duckdb>=1.0,<2.0
+pandas>=2.0,<3.0
+dbt-core==1.7.14
+dbt-duckdb==1.7.4
+streamlit>=1.30,<2.0
+# Dev/test tooling is in requirements-dev.txt (pytest).
+# Great Expectations is an OPTIONAL data-quality layer — see pyproject [quality] extra.

@@ -1,0 +1,10 @@
+# Local DuckDB profile. Point `path` at the same DB the Python engine builds,
+# or let dbt build its own. Overridable via GOV_DUCKDB env var.
+metric_governance:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('GOV_DUCKDB', '../../data/governance.duckdb') }}"
+      threads: 4
+      external_root: "../../data"

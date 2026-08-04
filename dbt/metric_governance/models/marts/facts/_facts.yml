@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: fct_orders
+    description: One row per order after de-duplication, with eligibility flags.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: [delivered, shipped, canceled, invoiced, processing, unavailable]
+      - name: gross_value
+        tests: [not_null]
+  - name: fct_refunds
+    description: SIMULATED refunds.
+    columns:
+      - name: source
+        tests:
+          - accepted_values: { values: ['SIMULATED'] }

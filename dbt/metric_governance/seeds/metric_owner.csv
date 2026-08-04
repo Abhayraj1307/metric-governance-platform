@@ -1,0 +1,6 @@
+metric_id,business_owner,data_owner,approver
+M001,Finance Director,Finance Analytics Lead,CFO
+M002,Finance Director,Finance Analytics Lead,Finance Director
+M003,Head of Operations,Ops Analytics Lead,Head of Operations
+M004,Product Manager,Product Analytics Lead,Product Manager
+M005,Head of Operations,Ops Analytics Lead,Head of Operations

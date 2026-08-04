@@ -1,0 +1,43 @@
+
+=== 5 METRICS x 3 VERSIONS (2026-06-01 .. 2026-07-01) ===
+               metric                         version        value
+     active_customers             A_any_order_created 1.162400e+04
+     active_customers               B_paid_order_only 1.140900e+04
+     active_customers                C_delivered_only 9.196000e+03
+     completed_orders                 A_ops_delivered 1.450200e+04
+     completed_orders  B_product_created_not_canceled 2.081400e+04
+     completed_orders             C_paid_not_canceled 1.992600e+04
+        gross_revenue                 A_created_basis 2.857645e+07
+        gross_revenue                B_approval_basis 2.742772e+07
+        gross_revenue               C_delivered_basis 1.819699e+07
+          net_revenue             A_finance_canonical 2.440619e+07
+          net_revenue B_exec_created_no_refund_deduct 2.614924e+07
+          net_revenue        C_analyst_delivered_only 1.792260e+07
+on_time_delivery_rate        A_delivery_period_cohort 5.850228e-01
+on_time_delivery_rate                B_promise_cohort 3.882936e-01
+on_time_delivery_rate               C_creation_cohort 5.777038e-01
+
+=== NET REVENUE: A (Finance canonical) vs B (Exec) ===
+  metric                : net_revenue
+  period                : 2026-06
+  version_a             : A_finance_canonical
+  version_b             : B_exec_created_no_refund_deduct
+  value_a               : 24406185.44
+  value_b               : 26149237.73
+  signed_variance       : -1743052.29
+  absolute_variance     : 1743052.29
+  percentage_variance   : -6.666
+  record_count_diff     : 2280
+  explained_by_causes   : -1743052.29
+
+=== VARIANCE DECOMPOSITION (causes sum to signed_variance) ===
+                          cause  variance_contribution  affected_records
+      missing_or_failed_payment             -954091.64               751
+        refund_timing_treatment             -533447.76               512
+date_basis_approval_vs_creation             -194175.07               980
+         test_account_exclusion              -61337.82                50
+
+  Signed variance         : -1743052.29
+  Sum of named causes     : -1743052.29
+  Variance explained      : 100.00%
+  RECONCILIATION CHECK    : PASSED (100% explained)
