@@ -8,9 +8,31 @@ of the calculated variance** between two documented definitions to named record-
 business-rule differences, establishes one approved definition per metric, and monitors whether
 reports agree over time.
 
-Built on **DuckDB + dbt + Python** with a **Streamlit** dashboard. It is a demonstration on
-synthetic data — not a production system (no auth, workflow persistence, or lineage integration).
-See `docs/known_limitations.md` and `governance/assumptions.md`.
+Built on **DuckDB + dbt + Python** with a **FastAPI** service, a **Streamlit** dashboard, and a
+**Power BI** export layer. It ships **production-style** operational layers (containerisation,
+Postgres target, structured logging, audit trail, config/secrets, SLA gate, scheduled pipeline).
+It is a demonstration on synthetic data — **not** claimed to be production-grade (no real
+production load, security review, or operational monitoring). See `docs/production_architecture.md`,
+`docs/known_limitations.md`, and `governance/assumptions.md`.
+
+## Operational layers (production-style)
+```bash
+make api        # FastAPI analytical service  → http://localhost:8000/docs
+make sla        # SLA + data-freshness gate (non-zero exit on breach)
+make export     # Power BI star-schema export → bi/powerbi/star_schema/
+docker compose up   # Postgres + API stack (secrets via .env; see .env.example)
+```
+| Concern | Where |
+|---------|-------|
+| Serving API | `api/main.py` (health, metrics, versions, variance, decomposition, agreement, issues) |
+| Config / secrets | `ops/config.py` (12-factor env), `.env.example` — no hard-coded secrets |
+| Structured logging | `ops/logging_config.py` (JSON lines) |
+| Audit trail | `ops/audit.py` → `data/out/audit_log.csv` (who ran what, when, outcome) |
+| Warehouse target | DuckDB (dev/CI) or PostgreSQL (`dbt --target prod`, `docker compose`) |
+| Reliability | `scripts/sla_checks.py` freshness/integrity/parity/governance gate |
+| Packaging | `Dockerfile`, `docker-compose.yml` (Postgres + API) |
+| Scheduling | `.github/workflows/scheduled.yml` (daily cron → run → SLA gate) |
+| BI | Streamlit (`bi/streamlit_app.py`) + Power BI (`bi/powerbi/`, star schema + DAX) |
 
 ## Status
 | Component | State |

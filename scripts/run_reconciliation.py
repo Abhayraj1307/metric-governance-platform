@@ -22,9 +22,16 @@ Usage:
 from __future__ import annotations
 import argparse
 import os
+import sys
 from decimal import Decimal, ROUND_HALF_UP
 import duckdb
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ops import audit  # noqa: E402
+from ops.logging_config import get_logger  # noqa: E402
+
+log = get_logger("reconciliation")
 
 HERE = os.path.dirname(__file__)
 DATA = os.path.join(HERE, "..", "data", "synthetic")
@@ -333,10 +340,25 @@ def main():
     s, e = args.period_start, args.period_end
     os.makedirs(OUT, exist_ok=True)
 
+    run_id = audit.new_run_id()
+    started = audit.now()
+    log.info("reconciliation started", extra={"run_id": run_id, "period": f"{s}..{e}", "stage": "start"})
+    try:
+        _run(args, s, e, run_id, started)
+    except Exception as ex:  # structured failure + audit, then re-raise
+        log.exception("reconciliation failed", extra={"run_id": run_id, "stage": "error"})
+        audit.record({"run_id": run_id, "started_at": started, "finished_at": audit.now(),
+                      "actor": audit.actor(), "period_start": s, "period_end": e,
+                      "status": "failed", "notes": str(ex)[:200]})
+        raise
+
+
+def _run(args, s, e, run_id, started):
     con = duckdb.connect(DB)
     load(con)
     registry = read_registry()
     owners = read_owners()
+    source_rows = con.execute("SELECT COUNT(*) FROM base").fetchone()[0]
 
     versions = metric_versions(con, s, e)
     # Quantise money to cents so "agree to the cent" is exact vs dbt's DECIMAL(18,2),
@@ -367,8 +389,8 @@ def main():
         months.append((ms, me, m))
     ts = agreement_timeseries(con, months, registry)
     ts.to_csv(os.path.join(OUT, "agreement_timeseries.csv"), index=False)
-    build_issues(con, s, e, s[:7], registry, owners).to_csv(
-        os.path.join(OUT, "reconciliation_issues.csv"), index=False)
+    issues_df = build_issues(con, s, e, s[:7], registry, owners)
+    issues_df.to_csv(os.path.join(OUT, "reconciliation_issues.csv"), index=False)
 
     con.register("versions_df", versions)
     con.execute("CREATE OR REPLACE TABLE metric_reconciliation_result AS SELECT * FROM versions_df")
@@ -390,6 +412,14 @@ def main():
     assert diff < 0.01, f"Decomposition failed to reconcile! residual={diff}"
     print("  RECONCILIATION CHECK    : PASSED (100% explained)")
     con.close()
+
+    audit.record({"run_id": run_id, "started_at": started, "finished_at": audit.now(),
+                  "actor": audit.actor(), "scenario": os.getenv("SCENARIO", "stress"),
+                  "period_start": s, "period_end": e, "source_rows": int(source_rows),
+                  "status": "success", "variance_explained_pct": round(pct, 2),
+                  "issues_opened": int(len(issues_df)), "notes": "ok"})
+    log.info("reconciliation success", extra={"run_id": run_id, "stage": "done",
+             "metric": "net_revenue"})
 
 
 if __name__ == "__main__":

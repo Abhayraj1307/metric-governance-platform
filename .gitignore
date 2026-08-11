@@ -30,3 +30,8 @@ KPI_Governance_Deck.pdf
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# secrets / generated
+.env
+bi/powerbi/star_schema/*.csv
+data/out/audit_log.csv

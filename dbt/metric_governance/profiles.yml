@@ -1,10 +1,20 @@
-# Local DuckDB profile. Point `path` at the same DB the Python engine builds,
-# or let dbt build its own. Overridable via GOV_DUCKDB env var.
+# dbt profiles: DuckDB for dev/CI (zero-setup), Postgres for the production target.
+# Secrets come only from environment variables — nothing is hard-coded here.
 metric_governance:
-  target: dev
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
   outputs:
     dev:
       type: duckdb
       path: "{{ env_var('GOV_DUCKDB', '../../data/governance.duckdb') }}"
       threads: 4
       external_root: "../../data"
+
+    prod:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      dbname: "{{ env_var('PGDATABASE', 'metricops') }}"
+      user: "{{ env_var('PGUSER', 'metricops') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'analytics') }}"
+      threads: 4

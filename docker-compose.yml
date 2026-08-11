@@ -1,0 +1,29 @@
+# Production-style local stack: Postgres warehouse + MetricOps API.
+# Secrets come from .env (see .env.example) — nothing is hard-coded here.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-metricops}
+      POSTGRES_USER: ${PGUSER:-metricops}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-change_me}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-metricops}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    env_file: [.env]
+    environment:
+      WAREHOUSE: ${WAREHOUSE:-duckdb}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

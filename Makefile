@@ -39,3 +39,12 @@ clean:
 
 coverage:
 	python -m pytest tests/ --cov=scripts --cov-report=term-missing
+
+api:
+	uvicorn api.main:app --host $$API_HOST --port $$API_PORT --reload
+
+sla:
+	python scripts/sla_checks.py
+
+export:
+	python scripts/export_star_schema.py

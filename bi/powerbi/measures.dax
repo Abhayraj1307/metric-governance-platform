@@ -1,0 +1,41 @@
+// Power BI (DAX) measures for the MetricOps star schema.
+// Import the CSVs in star_schema/ and relate:
+//   dim_metric[metric]  -> fact_metric_values[metric], fact_issues[metric]
+//   dim_version[metric,version] -> fact_metric_values[metric,version]
+//   dim_period[period]  -> fact_metric_values[period]
+
+// --- core value ---
+Metric Value = SUM ( fact_metric_values[value] )
+
+Approved Value =
+CALCULATE (
+    [Metric Value],
+    FILTER ( fact_metric_values,
+        RELATED ( dim_metric[approved_version] ) = fact_metric_values[version] )
+)
+
+// --- spread across competing definitions ---
+Max Version Value = MAXX ( VALUES ( fact_metric_values[version] ), [Metric Value] )
+Min Version Value = MINX ( VALUES ( fact_metric_values[version] ), [Metric Value] )
+Definition Spread % =
+DIVIDE ( [Max Version Value] - [Min Version Value], [Approved Value] )
+
+// --- net revenue variance (Finance A vs Exec B) ---
+Net Rev Finance =
+CALCULATE ( [Metric Value], fact_metric_values[version] = "A_finance_canonical",
+            dim_metric[metric] = "net_revenue" )
+Net Rev Exec =
+CALCULATE ( [Metric Value], fact_metric_values[version] = "B_exec_created_no_refund_deduct",
+            dim_metric[metric] = "net_revenue" )
+Net Rev Signed Variance = [Net Rev Finance] - [Net Rev Exec]
+Net Rev % Variance = DIVIDE ( [Net Rev Signed Variance], [Net Rev Exec] )
+
+// --- governance / issues ---
+Open Issues = CALCULATE ( COUNTROWS ( fact_issues ), fact_issues[status] = "OPEN" )
+Material Open Issues =
+CALCULATE ( [Open Issues], fact_issues[materiality_status] = "MATERIAL" )
+
+// --- KPI status flag for conditional formatting ---
+Agreement Flag =
+VAR pct = ABS ( [Net Rev % Variance] )
+RETURN IF ( pct > 0.01, "DISAGREE", "AGREE" )
