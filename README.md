@@ -15,6 +15,18 @@ It is a demonstration on synthetic data — **not** claimed to be production-gra
 production load, security review, or operational monitoring). See `docs/production_architecture.md`,
 `docs/known_limitations.md`, and `governance/assumptions.md`.
 
+## Demo and verified results
+
+[Executive dashboard](docs/screenshots/page1_executive.png) · [Variance drill-down](docs/screenshots/page3_decomposition.png) · [Business requirements](docs/brd.md) · [Demo runbook](docs/DEMO_RUNBOOK.md)
+
+![Executive KPI confidence dashboard](docs/screenshots/page1_executive.png)
+
+| Validation on synthetic data | Evidence |
+| --- | --- |
+| 15 of 15 definitions matched between Python and dbt | [Parity report](evidence/parity_report.txt) |
+| 69 of 69 dbt nodes passed: 25 models, 4 seeds, 40 tests | [Build log](evidence/dbt_build.txt) |
+| 20 Python tests passed | [Test report](evidence/test_report.txt) |
+
 ## Operational layers (production-style)
 ```bash
 make api        # FastAPI analytical service  → http://localhost:8000/docs
@@ -43,7 +55,7 @@ docker compose up   # Postgres + API stack (secrets via .env; see .env.example)
 | Deterministic + edge-case tests, all 5 metrics (`pytest`) | complete (20 tests) |
 | 5-page Streamlit dashboard (formatting/issues data-driven) | complete |
 | GitHub Actions CI (generate → test → reconcile → dbt build → parity) | configured — status visible via the CI badge once the repo is pushed |
-| Screenshots + demo video | to capture (`make dashboard`, then record) |
+| Dashboard screenshots | [Five pages available](docs/screenshots/) |
 
 ## The problem it solves
 Three teams reported three different "net revenue" figures and two different "completed order"
